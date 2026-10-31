@@ -17,7 +17,7 @@ DocKit은 단순한 입력 폼이 아니라 Form과 Preview가 복잡한 문서 
 - 필수값·형식을 검증하고 첫 오류 필드로 자동 이동
 - 브라우저 인쇄와 print CSS 기반 PDF 출력
 - 모바일 패널 전환·데스크톱 분할 화면 반응형 구성
-- 22개 테스트 파일, 136개 테스트 통과
+- Vitest와 React Testing Library로 문서 입력 검증과 주요 편집 UI 동작 테스트
 - Cloudflare Workers 배포
 
 ## 결과 화면
@@ -197,13 +197,15 @@ reduced-motion 회귀 테스트와 모바일 Preview 전환, 데스크톱 전환
 
 ## 테스트
 
-현재 **26개 테스트 파일, 172개 테스트**로 순수 함수와 사용자 흐름을 나누어 확인합니다. 커버리지 비율은 아직 측정하지 않아 테스트 개수와 범위만 명시합니다.
+Vitest와 React Testing Library로 순수 함수와 사용자 흐름을 나누어 확인합니다.
 
 - validation: 필수값, 연락처·이메일·URL, `YYYY-MM`, 날짜 역전, 반복 항목, 첫 오류 위치
 - 편집 core: 수동 저장, 60초 자동 저장, 예약 취소, 저장 실패 시 dirty 상태 유지
 - BuilderPage: Form/Preview 상태 공유, 예시·저장 연결, 저장·PDF 전 검증, 초기화
 - PDF/검증 상태: 인쇄 title과 `body.printing` 복원, 데이터 교체 시 이전 오류 초기화
 - 최근 문서: 문서 종류 병합, 최신순 정렬, 링크 생성, 삭제 연결
+
+`main` 대상 PR과 `main` push 시 GitHub Actions에서 lint, 타입 검사, 테스트, 빌드를 실행합니다.
 
 ```bash
 npm run test:run
