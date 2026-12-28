@@ -135,7 +135,7 @@ export function validateExperienceItem(item: Experience): SectionFieldErrors {
     if (!endDate) {
       errors.end = '종료일을 입력해 주세요.';
     } else if (!isValidYearMonth(endDate)) {
-      errors.end = '시작일은 YYYY-MM 형식으로 입력해 주세요. 예: 2024-03';
+      errors.end = '종료일은 YYYY-MM 형식으로 입력해 주세요. 예: 2024-03';
     }
   }
 

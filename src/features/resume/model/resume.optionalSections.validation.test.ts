@@ -298,6 +298,18 @@ describe('validateExperienceItem', () => {
     });
   });
 
+  it('종료일 형식이 틀리면 종료일 에러를 반환한다', () => {
+    expect(
+      validateExperienceItem({
+        ...validExperience,
+        end: '2024.03',
+        isCurrent: false,
+      }),
+    ).toEqual({
+      end: '종료일은 YYYY-MM 형식으로 입력해 주세요. 예: 2024-03',
+    });
+  });
+
   it('종료일이 시작일보다 빠르면 종료일 순서 에러를 반환한다', () => {
     expect(
       validateExperienceItem({
